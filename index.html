@@ -5,6 +5,18 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Vishal Raj P R</title>
 <meta name="description" content="Vishal Raj P R: AI engineer building voice AI, verifiable AI and real-world apps. Try every project live.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://vishalraj1703.github.io/">
+<meta property="og:title" content="Vishal Raj P R · AI Engineer">
+<meta property="og:description" content="AI engineer building real-time voice AI, LLM agents and verifiable AI. Try every project live: JARVIS, CheckFix, CareerHub and more.">
+<meta property="og:image" content="https://vishalraj1703.github.io/og-image.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Vishal Raj P R · AI Engineer">
+<meta name="twitter:description" content="AI engineer building real-time voice AI, LLM agents and verifiable AI. Try every project live: JARVIS, CheckFix, CareerHub and more.">
+<meta name="twitter:image" content="https://vishalraj1703.github.io/og-image.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232F8CFF'/%3E%3Ctext x='32' y='43' text-anchor='middle' font-family='Arial Black,Arial' font-weight='900' font-size='28' fill='white'%3EVR%3C/text%3E%3C/svg%3E">
+
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bangers&family=Archivo:wdth,wght@62..125,400..900&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap">
@@ -939,7 +951,7 @@ footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:1
     </div>
     <div class="stats">
       <div class="stat"><b>&lt;<span data-count="500">0</span>ms</b><span>JARVIS voice loop</span></div>
-      <div class="stat"><b><span data-count="440">0</span>+</b><span>tests in checkfix</span></div>
+      <div class="stat"><b><span data-count="440">0</span>+</b><span>tests in CheckFix</span></div>
       <div class="stat"><b class="sm">Best Paper</b><span>Quantum Horizons '25</span></div>
       <div class="stat"><b><span data-count="6">0</span></b><span>projects shipped</span></div>
     </div>
@@ -1754,8 +1766,8 @@ const P=[
   why:"My strongest work: a streaming voice assistant under 500 ms that you can interrupt, that understands Tamil-English, remembers you, and became a research paper.",
   cap:"Replica of the JARVIS Android app with sample data. Use it like a phone: mic, call, Hub, chats.",
   bul:["Streams 16 kHz audio over one WebSocket: <b>Silero VAD → Whisper → Llama 3.1 tool calls → Edge-TTS</b>, spoken sentence by sentence.","<b>Interruption watchdog:</b> talk over JARVIS and it stops instantly and listens.","Call modes: <b>Direct</b>, <b>Silent</b> (listens and takes notes, never speaks) and <b>Meeting</b> (a group room that replies only to “Jarvis”), plus Whisper and Private.","<b>Memory:</b> after every call it writes a summary, action items and lasting facts; a Hub of tasks, memories, calls and ideas; time-travel search over past calls.","Group chats where anyone can type <b>@jarvis</b>. Ships as a PWA and an Android app; its three-gate privacy model became a research paper."],
-  tech:["Python","FastAPI","WebSockets","Whisper","Silero VAD","Llama 3.1","Edge-TTS","Android"],repo:"https://github.com/vishalraj1703/jarvis"},
- {id:"checkfix",title:"checkfix",sub:"AI you can verify · Python package",tag:"Offline AI · Python package",acc:"#C6FF3D",on:"#0B0B0C",demo:demoCheckfix,
+  tech:["Python","FastAPI","WebSockets","Whisper","Silero VAD","Llama 3.1","Edge-TTS","Android"],repo:"",note:"The source is private. Ask me for a walkthrough."},
+ {id:"checkfix",title:"CheckFix",sub:"Offline AI code generation & self-verification engine",tag:"Offline AI · Python package",acc:"#C6FF3D",on:"#0B0B0C",demo:demoCheckfix,
   why:"My deepest piece of engineering and a new idea: an AI coding assistant where the model never decides whether code is correct; only finished checks do.",
   cap:"Replays of real checkfix runs on local models, shortened. Switch between ask, agent and bench.",
   bul:["<b>Plain English → contract → tested code.</b> Checks every answer against examples, rules and 40 generated edge-case and random inputs, then shrinks failures to the smallest counterexample.","<b>Coding agent</b> that rehearses fixes in a copy, shows a behaviour diff, scans for security issues and fake packages, and never edits tests.","<b>Runs fully offline</b> on local models (Ollama or llama.cpp) and picks the largest model that fits your computer.","Lifted a 1.5B model from <b>75% to 85%</b> on 25 coding tasks (averaged over 3 runs) with checking and fresh tries alone.","40+ commands, 440+ tests: mutation testing, prompt-injection tests, a classroom mode, exam and quiz builders."],
