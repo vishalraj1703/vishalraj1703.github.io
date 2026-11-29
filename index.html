@@ -953,7 +953,7 @@ footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:1
       </div>
     </div>
     <div class="stats">
-      <div class="stat"><b>&lt;<span data-count="500">0</span>ms</b><span>JARVIS voice loop</span></div>
+      <div class="stat"><b>1–2s</b><span>JARVIS reply time</span></div>
       <div class="stat"><b><span data-count="440">0</span>+</b><span>tests in CheckFix</span></div>
       <div class="stat"><b class="sm">Best Paper</b><span>Quantum Horizons '25</span></div>
       <div class="stat"><b><span data-count="6">0</span></b><span>projects shipped</span></div>
@@ -1076,7 +1076,7 @@ footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:1
                 <li><b>Short stints:</b> other states or abroad, for weeks or months</li>
                 <li><b>Focus:</b> AI/ML · LLMs &amp; agents · voice AI</li>
               </ul>
-              <p class="wins">🏆 Best Paper Award · ⚡ JARVIS &lt;500 ms · ✅ checkfix 72→92%</p>
+              <p class="wins">🏆 Best Paper Award · 🎙️ JARVIS live app · ✅ CheckFix 75→85%</p>
               <div class="hb-btn"><a class="btn sm pri" href="resume.pdf" download="Vishal_Raj_P_R_Resume.pdf">Resume</a><a class="btn sm" href="mailto:vishalrajp.r007@gmail.com?subject=Opportunity%20for%20Vishal">Email me</a></div>
             </div>
             <div class="id-acts"><button class="id-flip" data-flip>↺ Back to front</button></div>
@@ -1312,7 +1312,7 @@ function demoJarvis(st,run){
         <li data-k="hub">Open <b>Hub</b>: the reminder you asked for is there.</li>
       </ol>
       <div class="jx-pipe"><div class="jx-pn">VAD</div><div class="jx-pn">WHISPER</div><div class="jx-pn">LLAMA 3.1</div><div class="jx-pn">EDGE-TTS</div></div>
-      <div class="jx-meta"><span>16 kHz PCM · one WebSocket</span><span>loop &lt; 500 ms</span></div>
+      <div class="jx-meta"><span>16 kHz PCM · one WebSocket</span><span>streams replies sentence by sentence</span></div>
       <p class="jx-note">A faithful replica of the JARVIS Android app with sample data. The real app streams your voice to the pipeline above. Turn on Sound to hear the replies.</p>
     </aside></div>`;
   const scr=$("#jxScreen",st),view=$(".jx-view",scr),nav=$(".jx-nav",scr),sheet=$(".jx-sheet",scr),pns=$$(".jx-pn",st);
@@ -1766,7 +1766,7 @@ delay(1000);                        // sample every second`)}</pre></details>`;
 const TEAM=["jarvis","checkfix","careerhub","parkinson"]; // projects built together with Khushi P
 const P=[
  {id:"jarvis",title:"JARVIS",sub:"Real-time voice assistant · Android app",tag:"Voice AI · Web + Android",acc:"#2F8CFF",on:"#fff",demo:demoJarvis,
-  why:"My strongest work: a streaming voice assistant under 500 ms that you can interrupt, that understands Tamil-English, remembers you, and became a research paper.",
+  why:"My strongest work: a streaming voice assistant that answers in a second or two, lets you interrupt it, that understands Tamil-English, remembers you, and became a research paper.",
   cap:"Replica of the JARVIS Android app with sample data. Use it like a phone: mic, call, Hub, chats.",
   bul:["Streams 16 kHz audio over one WebSocket: <b>Silero VAD → Whisper → Llama 3.1 tool calls → Edge-TTS</b>, spoken sentence by sentence.","<b>Interruption watchdog:</b> talk over JARVIS and it stops instantly and listens.","Call modes: <b>Direct</b>, <b>Silent</b> (listens and takes notes, never speaks) and <b>Meeting</b> (a group room that replies only to “Jarvis”), plus Whisper and Private.","<b>Memory:</b> after every call it writes a summary, action items and lasting facts; a Hub of tasks, memories, calls and ideas; time-travel search over past calls.","Group chats where anyone can type <b>@jarvis</b>. Ships as a PWA and an Android app; its three-gate privacy model became a research paper."],
   tech:["Python","FastAPI","WebSockets","Whisper","Silero VAD","Llama 3.1","Edge-TTS","Android"],repo:"",live:"https://jarvis-bkbm.onrender.com",note:"The live app runs on free tiers: the first load can take up to a minute, and if it is busy, the replica above works anytime. Source is private."},
