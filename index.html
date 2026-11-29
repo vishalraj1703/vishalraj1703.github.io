@@ -954,7 +954,7 @@ footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:1
     </div>
     <div class="stats">
       <div class="stat"><b>1–2s</b><span>JARVIS reply time</span></div>
-      <div class="stat"><b><span data-count="440">0</span>+</b><span>tests in CheckFix</span></div>
+      <div class="stat"><b><span data-count="500">0</span>+</b><span>tests in CheckFix</span></div>
       <div class="stat"><b class="sm">Best Paper</b><span>Quantum Horizons '25</span></div>
       <div class="stat"><b><span data-count="6">0</span></b><span>projects shipped</span></div>
     </div>
@@ -1773,8 +1773,8 @@ const P=[
  {id:"checkfix",title:"CheckFix",sub:"Offline AI code generation & self-verification engine",tag:"Offline AI · Python package",acc:"#C6FF3D",on:"#0B0B0C",demo:demoCheckfix,
   why:"My deepest piece of engineering and a new idea: an AI coding assistant where the model never decides whether code is correct; only finished checks do.",
   cap:"Replays of real checkfix runs on local models, shortened. Switch between ask, agent and bench.",
-  bul:["<b>Plain English → contract → tested code.</b> Checks every answer against examples, rules and 40 generated edge-case and random inputs, then shrinks failures to the smallest counterexample.","<b>Coding agent</b> that rehearses fixes in a copy, shows a behaviour diff, scans for security issues and fake packages, and never edits tests.","<b>Runs fully offline</b> on local models (Ollama or llama.cpp) and picks the largest model that fits your computer.","Lifted a 1.5B model from <b>75% to 85%</b> on 25 coding tasks (averaged over 3 runs) with checking and fresh tries alone.","40+ commands, 440+ tests: mutation testing, prompt-injection tests, a classroom mode, exam and quiz builders."],
-  tech:["Python","Ollama","llama.cpp","Qwen2.5-Coder","pytest","property testing","agents"],repo:"",note:"Source going public soon. Ask me for a walkthrough."},
+  bul:["<b>Plain English → contract → tested code.</b> Checks every answer against examples, rules and 40 generated edge-case and random inputs, then shrinks failures to the smallest counterexample.","<b>Coding agent</b> that rehearses fixes in a copy, shows a behaviour diff, scans for security issues and fake packages, and never edits tests.","<b>Runs fully offline</b> on local models through Ollama, and recommends models that fit your computer.","Lifted a 1.5B model from <b>75% to 85%</b> on 25 coding tasks (averaged over 3 runs) with checking and fresh tries alone.","60 commands, 500+ tests: mutation testing, prompt-injection tests, a classroom mode, exam and quiz builders."],
+  tech:["Python","Ollama","Qwen2.5-Coder","pytest","property testing","agents"],repo:"",note:"Source going public soon. Ask me for a walkthrough."},
  {id:"careerhub",title:"HITS CareerHub",sub:"Campus placement platform",tag:"Production · Web + Android",acc:"#F47920",on:"#fff",demo:demoCareer,
   why:"Real users, real stakes: my college runs placements on it, from registration to offer letter, with four access levels and a security audit behind it.",
   cap:"The real portal and dashboards, running on sample data. Switch between Student, Placement office and HOD, or follow the orange “Show me” button through one drive from registration to a blocked student.",
