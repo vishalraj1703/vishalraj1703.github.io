@@ -285,7 +285,7 @@ section{padding:120px 0}
 .tl.fail .pb span{background:#ff6b76}
 .code{margin:6px 0 4px;padding:12px 14px;border-radius:10px;background:#111623;border:1px solid #232a3c;white-space:pre;overflow-x:auto;color:#d8dde7}
 .code .kw{color:#c792ea}.code .st{color:#c3e88d}.code .nu{color:#f78c6c}.code .fn{color:#82aaff}.code .cmt{color:#677189;font-style:italic}
-.cf-opts{display:flex;gap:6px;flex-wrap:wrap;padding:10px 12px 0}
+.term .seg{flex-wrap:wrap}.term-body .ta{font-family:"Noto Sans Tamil","Latha","Nirmala UI",var(--mono);line-height:1.6}.cf-opts{display:flex;gap:6px;flex-wrap:wrap;padding:10px 12px 0}
 .cf-opts>*{font-family:var(--mono);font-size:.74rem;padding:6px 11px;border-radius:999px;border:1px solid #283046;background:#121724;color:#b8c0d0;transition:all .2s}
 .cf-opts>*:hover,.cf-opts>.on{border-color:#5eeac0;color:#5eeac0}
 .bench-row{display:grid;grid-template-columns:130px 1fr 44px;gap:10px;align-items:center;margin:5px 0}
@@ -1150,7 +1150,7 @@ const loaded={};function loadScript(src){return loaded[src]||(loaded[src]=new Pr
 function demoCheckfix(st,run){
   st.innerHTML=`<div class="term">
     <div class="term-bar"><span class="dots"><i></i><i></i><i></i></span><span class="tb-t">~/project · checkfix · offline</span>
-      <div class="seg" role="tablist"><button class="on" data-m="ask">ask</button><button data-m="agent">agent</button><button data-m="bench">bench</button></div></div>
+      <div class="seg" role="tablist"><button class="on" data-m="ask">ask</button><button data-m="agent">agent</button><button data-m="bench">bench</button><button data-m="speedup">speedup</button><button data-m="chat">chat</button><button data-m="tutor">tutor</button><button data-m="error">தமிழ் error</button></div></div>
     <div class="cf-opts"></div><div class="term-body" aria-live="polite"></div></div>`;
   const body=$(".term-body",st),opts=$(".cf-opts",st);
   let sub=makeRun();run.onKill(()=>sub.kill());
@@ -1247,13 +1247,86 @@ function demoCheckfix(st,run){
     for(const [k,v] of rows){const d=ln(`<div class="bench-row ${v===85?"best":""}"><span>${k}</span><div class="bb"><span></span></div><b class="t-w">0%</b></div>`);await r.wait(60);$(".bb span",d).style.width=v+"%";const b=$("b",d);for(let i=0;i<=v;i+=4){b.textContent=Math.min(i,v)+"%";await r.wait(18)}b.textContent=v+"%";await r.wait(250)}
     await out(r,'<span class="t-ok">75% → 85%</span> <span class="t-mute">averaged over 3 runs, with no bigger model: only checking and fresh tries. (One lucky run reached 92%; the average is the honest number.)</span>');
   }
+  async function speedup(r){
+    await cmd(r,"checkfix speedup slow.py --function has_duplicates --model ollama:qwen2.5-coder:3b --allow-local-runner");
+    await out(r,'<span class="t-w">has_duplicates</span>',300);
+    await out(r,'  <span class="t-mute">current version:</span> 36.40 ms <span class="t-mute">per pass over the 43 largest inputs (up to size 12381)</span>',700);
+    for(const [n,x,ms] of [[1,"314.0","0.12"],[2,"573.4","0.06"],[3,"599.3","0.06"]]){
+      await bar(r,`try ${n} · checking answers`,700,0,314);
+      await out(r,`  try ${n}: <span class="t-ok">same answers on all 314 inputs</span>; <span class="t-w">${x}x as fast</span> <span class="t-mute">(${ms} ms)</span>`,350);
+    }
+    await out(r,'  <span class="t-ok">Best: 599.3x as fast, same answers.</span>',500);
+    await out(r,'<span class="t-mute">Nothing was changed. Add --apply to write the proven versions into the file.</span>',300);
+    await out(r,'<span class="t-mute">A faster version is kept only if it gives the same answer on every input. (Speed-ups vary run to run; this run: 599.3x.)</span>');
+  }
+  async function chat(r){
+    await cmd(r,'checkfix chat --knowledge bakery_info.md --tools bakery_tools.py --system "You are the assistant of Ravi\'s Bakery." --model ollama:qwen2.5:3b');
+    await out(r,'<span class="t-mute">(tools: cake_price, delivery_charge)</span>',200);
+    await out(r,'<span class="t-mute">Chatting with qwen2.5:3b on this computer. Commands: /receipt (sources of the last reply), /undo (last action), /reset (forget), /exit</span>',500);
+    const you=async t=>{const d=ln('<span class="t-a2">you&gt;</span> <span class="t-w"></span><span class="cur"></span>');await typeInto($(".t-w",d),t,r,38);$(".cur",d).remove();await r.wait(500)};
+    await you("2 kg eggless chocolate truffle, what is the total?");
+    await out(r,'<span class="t-a3">ai &gt;</span>   <span class="t-mute">[step 1]</span> cake_price(cake=\'chocolate truffle\', kg=2.0, eggless=True) = <span class="t-ok">1350</span>',600);
+    await out(r,'The total cost for 2 kg of eggless chocolate truffle is Rs 1350.',700);
+    await you("/receipt");
+    await out(r,'Receipt for the last reply:',150);
+    await out(r,'  2          <span class="t-mute">your question</span>',120);
+    await out(r,'             <span class="t-mute">"2 kg eggless chocolate truffle, what is the total?"</span>',120);
+    await out(r,'  <span class="t-ok">1350</span>       <span class="t-mute">tool:</span> cake_price(cake=\'chocolate truffle\', kg=2.0, eggless=True)',120);
+    await out(r,'             <span class="t-mute">"1350.0"</span>',700);
+    await you("Is red velvet Rs 200 per kg?");
+    await out(r,'<span class="t-a3">ai &gt;</span>   <span class="t-mute">[step 1]</span> cake_price(cake=\'red velvet\', kg=1.0, eggless=False) = <span class="t-ok">750</span>',600);
+    await out(r,'No, red velvet cake is Rs 750 per kg.',700);
+    await you("Are you open on Monday?");
+    await out(r,'<span class="t-a3">ai &gt;</span> No, Ravi\'s Bakery is closed on Monday.',700);
+    await out(r,'<span class="t-mute">Every price comes from a tested function, and /receipt shows where each number came from. Runs offline on a 3B model.</span>');
+  }
+  async function tutor(r){
+    await cmd(r,"checkfix exercise start count_vowels");
+    await out(r,'Count the vowels: <span class="t-mute">Compare characters without worrying about upper or lower case</span>',150);
+    await out(r,'Wrote count_vowels.py <span class="t-mute">(it contains a bug)</span> and count_vowels.contract.toml.',500);
+    code('def count_vowels(text: str) -> int:\n    count = 0\n    for ch in text:\n        if ch in "aeiou":\n            count += 1\n    return count');
+    await r.wait(700);
+    await cmd(r,"checkfix exercise check count_vowels count_vowels.py");
+    await bar(r,"required checks",900,.75,8);
+    await out(r,'<span class="t-mute">State</span>             <span class="t-bad">FAILED_CHECKS</span>',150);
+    await out(r,'<span class="t-mute">Required checks</span>   8 of 8 completed, 6 passed, 2 failed',300);
+    await out(r,'  <span class="t-bad">FAIL</span> E3 hidden check  <span class="t-mute">observed  did not match (the details of this check are hidden)</span>',200);
+    await out(r,'  <span class="t-bad">FAIL</span> P2 Counts every vowel, upper or lower case',120);
+    await out(r,'         <span class="t-mute">input</span>     count_vowels(\'A\')   <span class="t-mute">observed</span>  returned <span class="t-bad">0</span>   <span class="t-mute">(fails on 15 of 51 inputs)</span>',300);
+    await out(r,'  <span class="t-ok">ok</span>   E1 count_vowels(\'hello\') == 2 · E2 count_vowels(\'\') == 0 · P1 never more vowels than characters (51 inputs)',800);
+    await cmd(r,"checkfix tutor count_vowels.py --exercise count_vowels --level 1");
+    await out(r,'<span class="t-a2">Hint level 1: nudge</span> <span class="t-mute">[From running your code]</span>',200);
+    await out(r,'Rule: Counts every vowel, upper or lower case. For count_vowels(\'A\') your function returned 0, and that breaks the rule. Work through your code by hand with this input. Which line decides the value?',200);
+    await out(r,'Try count_vowels("APPLE"). How many vowels do you see, and what does your function say?',900);
+    await cmd(r,"checkfix tutor count_vowels.py --exercise count_vowels --level 2");
+    await out(r,'<span class="t-a2">Hint level 2: concept hint</span> <span class="t-mute">[Hint from the exercise author]</span>',200);
+    await out(r,'Capital letters are different characters from small letters. How can you treat \'A\' and \'a\' the same?',500);
+    await out(r,'<span class="t-mute">No model needed: hints come from running the student\'s code, one level at a time, never the answer.</span>');
+  }
+  async function errorTa(r){
+    code('price = 50\nprint("Total: " + price)');
+    await r.wait(500);
+    await cmd(r,"python bill.py 2>&1 | checkfix error --lang ta");
+    await out(r,'<span class="t-bad">TypeError: can only concatenate str (not "int") to str</span>',400);
+    await out(r,'<span class="ta">ஒன்றாகச் செயல்படாத இரண்டு வகை மதிப்புகள் பயன்படுத்தப்பட்டன (எ.கா. எண்ணையும் உரையையும் கூட்டுவது), அல்லது ஒரு செயல்பாட்டுக்குத் தவறான எண்ணிக்கையில் மதிப்புகள் கொடுக்கப்பட்டன. எந்த வகைகள் என்று செய்தி சொல்லும்.</span>',200);
+    await out(r,'<span class="ta">எங்கே: வரி 2</span>',900);
+    await cmd(r,"python bill.py 2>&1 | checkfix error --lang en");
+    await out(r,'<span class="t-bad">TypeError: can only concatenate str (not "int") to str</span>',300);
+    await out(r,'Two kinds of values were used together that do not fit (for example adding a number and text), or a function got the wrong number of values. The message names the types involved.',150);
+    await out(r,'Where: line 2',400);
+    await out(r,'<span class="t-mute">Python errors explained in English, Hindi, Tamil or Telugu, offline and without a model.</span>');
+  }
   function start(mode,key){
     sub.kill();sub=makeRun();body.innerHTML="";opts.innerHTML="";
     if(mode==="ask"){
       Object.entries(ASK).forEach(([k,v])=>{const b=document.createElement("button");b.textContent='"'+v.label+'"';if(k===key)b.classList.add("on");b.onclick=()=>start("ask",k);opts.appendChild(b)});
       ASK[key||"rotate"].run(sub);if(!key)opts.firstChild.classList.add("on");
     } else if(mode==="agent"){opts.innerHTML='<span class="on">examples/agent_demo · 3 failing tests</span>';agent(sub)}
-    else {opts.innerHTML='<span class="on">25 tasks · 3 seeds</span>';bench(sub)}
+    else if(mode==="bench"){opts.innerHTML='<span class="on">25 tasks · 3 seeds</span>';bench(sub)}
+    else if(mode==="speedup"){opts.innerHTML='<span class="on">examples/speedup_demo/slow.py · qwen2.5-coder:3b</span>';speedup(sub)}
+    else if(mode==="chat"){opts.innerHTML='<span class="on">Ravi’s Bakery · offline shop assistant · qwen2.5:3b</span>';chat(sub)}
+    else if(mode==="tutor"){opts.innerHTML='<span class="on">exercise · hidden checks · hints · no model</span>';tutor(sub)}
+    else {opts.innerHTML='<span class="on">Tamil + English · no model</span>';errorTa(sub)}
   }
   $$(".seg button",st).forEach(b=>b.onclick=()=>{$$(".seg button",st).forEach(x=>x.classList.toggle("on",x===b));start(b.dataset.m)});
   start("ask");
@@ -1772,7 +1845,7 @@ const P=[
   tech:["Python","FastAPI","WebSockets","Whisper","Silero VAD","Llama 3.1","Edge-TTS","Android"],repo:"",live:"https://jarvis-bkbm.onrender.com",note:"The live app runs on free tiers: the first load can take up to a minute, and if it is busy, the replica above works anytime. Source is private."},
  {id:"checkfix",title:"CheckFix",sub:"Offline AI toolkit that checks its own work",tag:"Offline AI · Python package",acc:"#C6FF3D",on:"#0B0B0C",demo:demoCheckfix,
   why:"My deepest piece of engineering: a whole offline AI toolkit, from code generation to chatbots, agents, teaching and shop tools, where the model never decides if its work is correct. Only finished checks do.",
-  cap:"Replays of real checkfix runs on local models, shortened. Switch between ask, agent and bench.",
+  cap:"Replays of real checkfix runs on my laptop, shortened. Switch tabs: ask, agent, bench, speedup, the offline shop chat, the tutor, and errors explained in Tamil.",
   bul:["<b>Plain English → contract → tested code.</b> Checked in a restricted worker on examples plus 40 generated edge-case inputs; failures shrink to a small counterexample and get repaired, and saved versions are protected against regressions.","<b>Programming in English:</b> <code>@ai_function</code>, functions built from example tables, and business rules and form checks turned into tested code.","<b>Chatbot and agents:</b> a local chatbot with memory and tested tools, a coding agent that works on a copy and never edits tests, and CSV questions answered by checked Python.","<b>Developer tools:</b> speed-ups (566x on one function) and refactors kept only if every answer matches, behaviour diffs, duplicate and flaky-test finders, security and fake-package scans.","<b>Teaching and business:</b> hidden-check exercises, step-by-step hints, mutation scores, an offline Wi-Fi classroom, errors explained in Hindi, Tamil and Telugu; a shop kiosk and website chat whose prices come from tested functions.","Lifted a 1.5B model from <b>75% to 85%</b> on 25 coding tasks (3 runs) with checking alone. <b>60 commands, 515 tests</b>, fully offline through Ollama: no API key, no per-message cost."],
   tech:["Python","Ollama","Qwen2.5-Coder","SQLite","pytest","property testing","agents"],repo:"",live:"https://vishalraj1703.github.io/checkfix-site/",liveLabel:"Visit the website",note:"Source going public soon. Ask me for a walkthrough."},
  {id:"careerhub",title:"HITS CareerHub",sub:"Campus placement platform",tag:"Production · Web + Android",acc:"#F47920",on:"#fff",demo:demoCareer,
